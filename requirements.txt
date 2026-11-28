@@ -2,5 +2,5 @@ Flask
 Flask-Cors
 psutil
 requests
-elevenlabs
+elevenlabs>=1.0.0
 playwright
