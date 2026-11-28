@@ -41,20 +41,29 @@ CORS(app, origins=_cors_origins)
 def _load_key_file(path):
     """
     Lit un fichier .key de façon robuste :
-    - encoding 'utf-8-sig' : retire automatiquement le BOM ajouté par certains
-      éditeurs (Notepad "UTF-8 avec BOM" notamment), qui rend sinon la clé
-      invalide de façon totalement invisible à l'œil nu.
+    - accepte UTF-8 (avec ou sans BOM), UTF-16 avec BOM et Windows-1252, pour
+      les fichiers enregistrés par différents éditeurs Windows.
     - ignore les lignes vides et les commentaires (#...).
     - retire des guillemets ' ou " si la clé a été collée avec.
     """
-    with open(path, "r", encoding="utf-8-sig") as f:
-        for line in f:
-            line = line.strip()
-            if not line or line.startswith("#"):
-                continue
-            if len(line) >= 2 and line[0] == line[-1] and line[0] in ("'", '"'):
-                line = line[1:-1].strip()
-            return line
+    with open(path, "rb") as f:
+        contents = f.read()
+    if contents.startswith((b"\xff\xfe", b"\xfe\xff")):
+        contents = contents.decode("utf-16")
+    else:
+        try:
+            contents = contents.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            # Windows editors may save accented comments using the system ANSI encoding.
+            contents = contents.decode("cp1252")
+
+    for line in contents.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if len(line) >= 2 and line[0] == line[-1] and line[0] in ("'", '"'):
+            line = line[1:-1].strip()
+        return line
     return ""
 
 
