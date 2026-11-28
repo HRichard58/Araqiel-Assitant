@@ -44,10 +44,10 @@ pip install -r requirements.txt
 ```
 
 ### Facultatif : l'agent navigateur
-Si tu utilises les actions qui pilotent un navigateur (Playwright), installe aussi le navigateur :
+Playwright est installé avec les dépendances Python. Si tu utilises les actions qui pilotent un navigateur, installe aussi Chromium :
 
 ```
-playwright install chromium
+python -m playwright install chromium
 ```
 
 ### Facultatif : l'accès téléphone hors Wi-Fi

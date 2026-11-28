@@ -1,0 +1,6 @@
+Flask
+Flask-Cors
+psutil
+requests
+elevenlabs
+playwright
