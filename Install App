@@ -5,7 +5,7 @@ Araqiel a deux moitiés qui s'installent séparément :
 | Partie | Technologie | Installation |
 |---|---|---|
 | Interface (fenêtre, serveur téléphone) | Node.js + Electron | `npm install` |
-| Backend IA (`IA.py`) | Python + Flask | `pip install -r requirements.txt` |
+| Backend IA (`IA.py`) | Python + Flask | `python -m pip install -r requirements.txt` |
 
 Il faut **les deux** pour que l'application démarre.
 
@@ -40,7 +40,7 @@ Astuce : dans l'Explorateur, clique dans la barre d'adresse, tape `cmd` puis Ent
 
 ```
 npm install
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Facultatif : l'agent navigateur
@@ -87,7 +87,7 @@ Pour reproduire **exactement** les versions du fichier `package-lock.json`, util
 |---|---|
 | `npm start` | Lance le backend (`python IA.py`) et l'interface Electron |
 | `npm run start:silent` | Pareil, sans fenêtre de console pour Python (`pythonw`) |
-| `npm run backend:install` | Équivaut à `pip install -r requirements.txt` |
+| `npm run backend:install` | Met à jour les dépendances Python de l'interpréteur utilisé par `npm start` |
 | `npm run build` | Crée l'installateur dans le dossier `release/` |
 
 N'oublie pas d'ajouter tes clés API avant le premier lancement (voir `INSTALLATION_CLES.md`).
@@ -101,7 +101,8 @@ N'oublie pas d'ajouter tes clés API avant le premier lancement (voir `INSTALLAT
 | `'npm' n'est pas reconnu...` | Node.js absent ou terminal ouvert avant l'installation | Installe Node.js, puis rouvre le terminal |
 | `npm.ps1 ne peut pas être chargé... l'exécution de scripts est désactivée` (PowerShell) | Politique d'exécution PowerShell | Utilise `cmd` à la place, ou lance une fois : `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` |
 | `'python' n'est pas reconnu...` | Python absent du PATH | Réinstalle Python en cochant « Add Python to PATH » |
-| `ModuleNotFoundError: No module named 'flask'` (ou `flask_cors`, `psutil`, `elevenlabs`...) | Dépendances Python non installées | `pip install -r requirements.txt` |
+| `ModuleNotFoundError: No module named 'flask'` (ou `flask_cors`, `psutil`, `elevenlabs`...) | Dépendances Python non installées | `python -m pip install -r requirements.txt` |
+| `ModuleNotFoundError: No module named 'elevenlabs.core'` | SDK ElevenLabs trop ancien dans l'interpréteur qui lance l'application | Ferme l'application, lance `npm run backend:install`, puis redémarre-la. Si pip signale une erreur de longueur de chemin, installe Python depuis python.org et relance l'installation avec ce Python. |
 | `Cannot find module 'express'` | `npm install` pas fait (ou fait dans un autre dossier) | Lance-le dans le dossier qui contient `package.json` |
 | Installation d'Electron qui échoue ou se bloque | Réseau, proxy ou antivirus | Réessaie ; vérifie ta connexion ; supprime `node_modules` puis relance `npm install` |
 | `EPERM` / `EACCES` | Droits insuffisants ou fichiers verrouillés | Ferme l'application et l'éditeur, relance le terminal en administrateur si besoin |
@@ -114,7 +115,7 @@ Si rien ne va, supprime le dossier `node_modules`, puis :
 
 ```
 npm ci
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ---
